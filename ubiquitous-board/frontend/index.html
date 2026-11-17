@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mural Ubíquo — eSquirt & Tuple Space</title>
+  <link rel="stylesheet" href="/static/css/style.css" />
+</head>
+<body>
+  <header>
+    <div>
+      <h1>Mural Ubíquo <small id="role-tag"></small></h1>
+    </div>
+    <div class="controls">
+      <button id="btn-bandwidth" class="secondary">Rede: Alta Banda</button>
+    </div>
+  </header>
+
+  <!-- VISÃO DO PROJETOR (PRESENÇA WEB DA SALA - COOLTOWN) -->
+  <main id="projector-view" class="grid hidden">
+    <section class="card">
+      <h2>1. Hyperlink Físico (Cooltown)</h2>
+      <p class="hint">Escaneie para associar seu dispositivo ao mural:</p>
+      <img id="qr-code" alt="QR Code Cooltown" />
+      <code id="beacon-url"></code>
+    </section>
+
+    <section class="card">
+      <h2>2. Nós Descobertos (Leases / Soft State)</h2>
+      <ul id="active-devices"></ul>
+    </section>
+
+    <section class="card">
+      <h2>3. Canal Secundário Físico (19.5)</h2>
+      <div id="pins-container">Nenhum dispositivo aguardando PIN.</div>
+    </section>
+
+    <section class="card wide">
+      <h2>4. Espaço de Tuplas & eSquirt (19.3 / 19.7)</h2>
+      <div id="projector-tuples" class="tuple-grid"></div>
+    </section>
+
+    <section class="card wide">
+      <h2>5. Fluxo de Eventos Efêmeros (Pub/Sub)</h2>
+      <div id="event-log" class="log-box"></div>
+    </section>
+  </main>
+
+  <!-- VISÃO DO DISPOSITIVO MÓVEL -->
+  <main id="mobile-view" class="grid hidden">
+    <section class="card">
+      <h2>Associação Espontânea (19.2)</h2>
+      <input type="text" id="node-name" placeholder="Nome do seu dispositivo (ex: Celular Gabi)" />
+      <button id="btn-join">Entrar no Ambiente (Lease 10s)</button>
+      <label class="checkbox-row">
+        <input type="checkbox" id="chk-lease" checked /> Manter renovação automática de Lease
+      </label>
+    </section>
+
+    <section id="security-card" class="card hidden">
+      <h2>Autenticação Física (19.5)</h2>
+      <p class="hint">Para escrever no mural, prove que você está vendo a tela principal:</p>
+      <button id="btn-ask-pin">Gerar Código na Tela</button>
+      <div id="pin-form" class="hidden">
+        <input type="text" id="pin-input" maxlength="4" placeholder="PIN de 4 dígitos" />
+        <button id="btn-confirm-pin">Validar Presença Física</button>
+      </div>
+    </section>
+
+    <section id="squirt-card" class="card hidden">
+      <h2>eSquirt & Espaço de Tuplas (OUT / IN)</h2>
+      <select id="tuple-kind">
+        <option value="squirt_url">eSquirt (Disparar Link/URL para o Mural)</option>
+        <option value="nota">Nota Rápida (Tupla Persistente)</option>
+      </select>
+      <input type="text" id="tuple-content" placeholder="https://... ou texto do recado" />
+      <button id="btn-out">Escrever Tupla (OUT)</button>
+
+      <h3>Tuplas no Espaço (Clique para Consumir / IN)</h3>
+      <div id="mobile-tuples"></div>
+    </section>
+  </main>
+
+  <script type="module" src="/static/js/app.js"></script>
+</body>
+</html>
