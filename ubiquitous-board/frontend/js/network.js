@@ -1,7 +1,7 @@
 export class UbiquitousSocket {
-  constructor(onMessage) {
+  constructor(onMessage, role) {
     const proto = window.location.protocol === "https:" ? "wss" : "ws";
-    this.ws = new WebSocket(`${proto}://${window.location.host}/ws`);
+    this.ws = new WebSocket(`${proto}://${window.location.host}/ws?role=${encodeURIComponent(role)}`);
     this.ws.onmessage = (ev) => onMessage(JSON.parse(ev.data));
     this.timer = null;
   }

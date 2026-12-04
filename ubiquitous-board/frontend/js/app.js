@@ -9,7 +9,7 @@ let isPaired = false;
 document.getElementById("role-tag").textContent = `[${role.toUpperCase()}]`;
 document.getElementById(role === "projector" ? "projector-view" : "mobile-view").classList.remove("hidden");
 
-const socket = new UbiquitousSocket(onServerMessage);
+const socket = new UbiquitousSocket(onServerMessage, role);
 const context = new ContextSensor((bw) => socket.send({ action: "set_context", bandwidth: bw }));
 
 document.getElementById("btn-bandwidth").onclick = () => {
