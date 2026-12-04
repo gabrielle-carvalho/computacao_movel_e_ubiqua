@@ -51,8 +51,10 @@ async def cooltown_beacon():
 @app.websocket("/ws")
 async def ws_handler(ws: WebSocket):
     await ws.accept()
-    clients[ws] = {"role": "mobile", "bandwidth": "high"}
+    role = ws.query_params.get("role", "mobile")
+    clients[ws] = {"role": role, "bandwidth": "high"}
     device_id = None
+    await broadcast_state()
 
     try:
         while True:
